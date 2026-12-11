@@ -3,7 +3,7 @@ import { Toaster } from "sonner";
 
 export const metadata = {
   title: "PizzaHub | Hot & Fresh Pizza Delivered to Your Door",
-  description: "Order fresh artisan pizzas from local vendors or grow your pizza business.",
+  description: "Pizza ordering and delivery platform",
 };
 
 const RootLayout = ({ children }) => {

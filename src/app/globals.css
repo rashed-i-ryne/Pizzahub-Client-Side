@@ -2,6 +2,6 @@
 
 @layer base {
   body {
-    @apply bg-[#FFFBEB] text-stone-900 dark:bg-stone-950 dark:text-stone-100 antialiased;
+    @apply bg-[#FFFBEB] text-stone-900 antialiased;
   }
 }
