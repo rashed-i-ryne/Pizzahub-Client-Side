@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { Suspense, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -35,7 +35,7 @@ import {
 
 const emptySubscribe = () => () => {};
 
-const Navbar = () => {
+const NavbarContent = () => {
   const pathname = usePathname();
   const router = useRouter();
   const { data: session, isPending } = useSession();
@@ -258,6 +258,18 @@ const Navbar = () => {
         </div>
       </div>
     </header>
+  );
+};
+
+const Navbar = () => {
+  return (
+    <Suspense
+      fallback={
+        <header className="sticky top-0 z-50 w-full h-16 border-b border-orange-200/80 dark:border-stone-800 bg-[#FFFBEB]/95 dark:bg-stone-950/95 backdrop-blur" />
+      }
+    >
+      <NavbarContent />
+    </Suspense>
   );
 };
 
